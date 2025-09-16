@@ -1,0 +1,255 @@
+/* ===== Design tokens (Dark by default) ===== */
+  :root{
+    --bg:#171819;
+    --surface:#0b0c0e;    /* outer container + columns */
+    --panel:#0c0d0f;      /* slide-out panel area (slightly different) */
+    --line:#20262f;       /* divider + hairlines */
+    --text:#e8eaee;
+    --muted:#8f97a6;
+    --chip:#101216;       /* search chip/input bg */
+    --hover:#171a1f;
+    --shadow:0 18px 44px rgba(0,0,0,.55);
+
+    --col1:76px;          /* left column width */
+    --col2:70px;          /* rail width (inside right column) */
+    --panel-w:240px;      /* inline panel width when open */
+
+    --h:90vh;             /* container height */
+    --r:22px;             /* outer radius */
+    --r-elm:12px;         /* buttons/chips radius */
+
+    --t:.18s;
+    --t-main:.34s;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+
+  /* ===== Light theme via checkbox (no JS required for styling) ===== */
+  :root:has(#themeSwitch:checked){
+    --bg:#f5f6f8;
+    --surface:#ffffff;
+    --panel:#ffffff;
+    --line:#e6e8ee;
+    --text:#0f172a;
+    --muted:#586274;
+    --chip:#f1f3f6;
+    --hover:#eceef4;
+    --shadow:0 18px 44px rgba(2,6,23,.12);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:14px/1.25 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial;
+    display:grid; place-items:center;
+    transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+  }
+  .material-symbols-outlined{
+    font-variation-settings:'FILL' 0,'wght' 200,'GRAD' 0,'opsz' 24;
+    font-size:18px; line-height:1; display:inline-flex; align-items:center; justify-content:center;
+  }
+
+  /* ===== Layout: one rounded container (dock) with two grid columns ===== */
+  .tray{
+    --panel-x: 0px;                           /* closed */
+    display:flex; gap:10px; align-items:stretch;
+  }
+  .tray.is-open{ --panel-x: var(--panel-w) }  /* open */
+
+  .dock{
+    width: calc(var(--col1) + var(--col2) + var(--panel-x));
+    height: var(--h); /* container grows when open */
+    min-height:560px; max-height:860px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: var(--col1) 1fr;   /* left is fixed, right takes the rest */
+    overflow: hidden;
+    position: relative;
+    transition: width var(--t-main) var(--ease), background-color var(--t) var(--ease), border-color var(--t) var(--ease), box-shadow var(--t) var(--ease);
+  }
+  /* divider between left and right columns */
+  .dock::after{
+    content:"";
+    position:absolute; top:0; bottom:0; left: var(--col1);
+    width:1px; background: var(--line);
+  }
+
+  /* ===== Columns ===== */
+  .col{ display:flex; flex-direction:column; justify-content:space-between; padding:10px 8px; min-width:0; }
+  .stack{ display:flex; flex-direction:column; justify-content:flex-end; gap:10px }
+  #bottomStack { margin-top: auto; }
+  .sep{ height:1px; background:var(--line); border-radius:999px; margin:4px 6px }
+
+  /* Buttons / chips */
+  .btn{
+    appearance:none; border:0; background:transparent; color:var(--muted);
+    width:52px; height:52px; border-radius:var(--r-elm);
+    display:grid; place-items:center; cursor:pointer;
+    transition: background-color var(--t) var(--ease), color var(--t) var(--ease), transform .1s ease, border-color var(--t) var(--ease);
+  }
+  .btn:hover{ background:var(--hover); color:var(--text) }
+  .btn:active{ transform: none !important; }
+  .btn--active{ background:var(--chip); color:var(--text); border:1px solid var(--line) }
+  .btn--sm{ width:40px; height:40px; border-radius:var(--r-elm) }
+
+  .chip{
+    width:44px; height:44px; border-radius:var(--r-elm);
+    background:var(--chip); border:1px solid var(--line);
+    color:var(--text); display:grid; place-items:center;
+    transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease);
+  }
+  .btn--round{ width:48px; height:48px; border-radius:999px }
+
+  /* Theme icon swap (sun when dark, moon when light) */
+  .theme-icon .sun{display:inline-flex}
+  .theme-icon .moon{display:none}
+  :root:has(#themeSwitch:checked) .theme-icon .sun{display:none}
+  :root:has(#themeSwitch:checked) .theme-icon .moon{display:inline-flex}
+
+  /* ===== RIGHT COLUMN (Context Rail + Inline Panel) ===== */
+  .right{ display:flex; flex-direction:column; min-width:0;max-height: 850px; overflow: scroll;}
+.right::-webkit-scrollbar-track {
+  background: #0b0c0e; 
+  display: none;     
+}
+
+  .right {
+  scrollbar-color: var(--panel) var(--panel); /* thumb color | track color */
+  scrollbar-width: thin;        /* auto | thin | none */
+  
+}
+  .rail-head{align-items:center; gap:8px; padding:0 2px 10px; margin-bottom:8px; }
+  .is-open .rail-head{display:flex;}
+  .rail-title{
+    font-weight:600; letter-spacing:.2px; color:var(--text);
+    transition: opacity var(--t) var(--ease), visibility var(--t) var(--ease);
+  }
+  .tray:not(.is-open) .rail-title {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .rail-title .t-dash{ display:none }
+  .rail-title .t-tasks{ display:none }
+  .rail-title .t-checklist{ display:none }
+  .rail-title .t-settings{ display:none }
+  .rail-title .t-profile{ display:none }
+  .dock[data-mode="dash"]  .rail-title .t-dash{ display:inline }
+  .dock[data-mode="tasks"] .rail-title .t-tasks{ display:inline }
+  .dock[data-mode="checklist"] .rail-title .t-checklist{ display:inline }
+  .dock[data-mode="settings"]  .rail-title .t-settings{ display:inline }
+  .dock[data-mode="profile"]   .rail-title .t-profile{ display:inline }
+
+  /* Below the head, lay out the rail + panel side by side within the SAME column */
+  .right-body{ display:flex; gap:0; flex:1 1 auto; min-height:0; overflow:hidden; }
+
+  /* Narrow rail (fixed width) */
+  .rail-block{
+    width:var(--col2);
+    min-width:var(--col2);
+    display:flex; flex-direction:column; gap:10px; min-height:0;
+
+  }
+  .rail-block{transition: opacity var(--t) var(--ease), transform var(--t) var(--ease)}
+  /* when open, fade & slide the icon list, and disable interactions */
+.tray.is-open .rail-block{
+  display: none;
+}
+  /* Sticky search only when panel is open */
+  .tray.is-open .rail-search{
+    position:sticky; top:8px; z-index:2;
+    background:var(--surface);
+    padding-bottom:8px; margin-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  /* Scroll area in the rail (hidden scrollbars but scrollable) */
+  .rail-scroll{ flex:1 1 auto; overflow-y:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; display:flex; flex-direction:column; gap:10px }
+  .rail-scroll::-webkit-scrollbar{ width:0; height:0 }
+
+
+
+  /* Inline panel space (grows from 0 to panel width INSIDE the right column) */
+  .panel-inline{
+    width:100%;            
+    min-width:0;
+    display:grid; grid-template-rows:auto auto 1fr; gap:12px;
+    padding:14px 0 14px 14px;
+    opacity:0; transform:translateX(-8px);
+    pointer-events:none;
+    transition: width var(--t-main) var(--ease), opacity var(--t-main) var(--ease), transform var(--t-main) var(--ease),
+                background-color var(--t) var(--ease), border-color var(--t) var(--ease);
+    overflow:hidden;
+  }
+  .tray.is-open .panel-inline{
+    opacity:1; transform:none; pointer-events:auto; width:100%;  }
+
+  /* Chevron icon swap on open/close */
+  .icon-left{ display:none }
+  .tray.is-open .icon-right{ display:none }
+  .tray.is-open .icon-left{ display:inline-flex }
+
+  /* Inputs */
+  .search{ position:relative }
+  .search input{
+    width:93%; height:36px; border-radius:12px;
+    background:var(--chip); border:1px solid var(--line); color:var(--text);
+    padding:0 34px; outline:none;
+    transition: box-shadow var(--t) var(--ease), border-color var(--t) var(--ease), background-color var(--t) var(--ease), color var(--t) var(--ease);
+  }
+  .search input::placeholder{ color:var(--muted) }
+  .search .material-symbols-outlined{ position:absolute; left:10px; top:50%; translate:0 -50%; opacity:.8 }
+  .search input:focus{ box-shadow:0 0 0 2px rgba(45,212,191,.25), 0 0 0 6px rgba(45,212,191,.12); border-color:#29c3b1 }
+
+  /* Panel internals */
+  .panel__header{ display:grid; grid-template-columns:1fr; align-items:center }
+  .panel__title{ font-weight:700; letter-spacing:.2px }
+  .panel__title + .panel__title{ display:none }
+  .dock[data-mode="dash"]  #iTitleDash{ display:block }
+  .dock[data-mode="tasks"] #iTitleTasks{ display:block }
+
+  .panel-scroll{ overflow-y:scroll;padding-right:4px; -webkit-overflow-scrolling:touch }
+  .panel-scroll::-webkit-scrollbar{ width:0; height:0 }
+
+  .group{ margin-top:6px }
+  .group__label{ font-size:12px; color:var(--muted); margin:12px 8px 8px }
+  .list{ display:flex; flex-direction:column; gap:6px; padding:0 4px 10px }
+
+  .row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    height:36px; padding:0 10px; border-radius:12px; border:1px solid transparent;
+    background:transparent; color:var(--text); cursor:pointer;
+    transition: background-color var(--t) var(--ease), border-color var(--t) var(--ease);
+  }
+  .row:hover{ background:var(--hover); border-color:var(--line) }
+  .row--pill{ border:none; border-radius: 0; }
+  .left{ display:flex; align-items:center; gap:10px }
+  .caret{ color:var(--muted); transition: transform var(--t) var(--ease) }
+
+  /* Accordions (HTML content; JS animates height) */
+  details.accordion{ overflow:hidden; background:transparent }
+  details.accordion>summary{ list-style:none }
+  details.accordion>summary::-webkit-details-marker{ display:none }
+  details.accordion>summary .row{ padding:8px 10px }
+  details.accordion[open]>summary .caret{ transform: rotate(180deg) }
+  .acc-body{ height:0 }
+  .submenu{ padding:6px; display:flex; flex-direction:column; gap:6px; overflow-y: auto; }
+
+
+  /* ===== Responsiveness ===== */
+
+@media only screen and (max-width: 600px){
+  :root{
+    --col1: 56px;
+    --col2: 52px;
+    --panel-w: min(320px, calc(100vw - 24px - var(--col1) - var(--col2)));
+  }
+  .tray{ --panel-x: 0px; }
+  .tray.is-open{ --panel-x: var(--panel-w); }
+  .dock{
+    inline-size: min(calc(var(--col1) + var(--col2) + var(--panel-x)), 100vw - 24px);
+    block-size: clamp(520px, 72vh, 820px); /* optional responsive height */
+  }
+}

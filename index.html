@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inline Slide Panel inside Right Column</title>
+
+<!-- Material Symbols Outlined -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,200,0,0" />
+<link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+
+<!-- Theme toggle state (CSS uses :has()) -->
+<input id="themeSwitch" type="checkbox" hidden aria-hidden="true" />
+
+<div class="tray" id="tray">
+  <div class="dock" id="dock" data-mode="dash"><!-- default: Dashboard mode -->
+    <!-- ========== LEFT COLUMN (Main Menu) ========== -->
+    <div class="col left">
+      <div class="stack">
+        <!-- Dashboard (active on load) -->
+        <button class="btn btn--active" id="btnDash" aria-label="Dashboard">
+          <span class="material-symbols-outlined">space_dashboard</span>
+        </button>
+
+        
+
+        <!-- Tasks -->
+        <button class="btn" id="btnChecklist" aria-label="Tasks">
+          <span class="material-symbols-outlined">checklist</span>
+        </button>
+      </div>
+
+      <div class="stack" id="bottomStack">
+        <!-- Theme toggle button -->
+        <div class="btn" id="btnSettings" title="Settings">
+          <span class="material-symbols-outlined">settings</span>
+        </div>
+        <button class="btn btn--round" id="btnProfile" aria-label="Profile">
+          <span class="material-symbols-outlined">person</span>
+        </button>
+        <label class="btn theme-icon" for="themeSwitch" role="button" aria-label="Toggle theme" title="Toggle theme">
+          <span class="material-symbols-outlined sun">light_mode</span>
+          <span class="material-symbols-outlined moon">dark_mode</span>
+        </label>
+
+      </div>
+    </div>
+
+    <!-- ========== RIGHT COLUMN (Rail + Inline Panel) ========== -->
+    <div class="col right">
+      <!-- Right column header -->
+      <div class="rail-head">
+        <button class="btn btn--sm togglePanel" aria-label="Open panel">
+          <span class="material-symbols-outlined icon-right">chevron_right</span>
+          <span class="material-symbols-outlined icon-left">chevron_left</span>
+
+        </button>
+        <div class="rail-title">
+          <span class="t-dash">Dashboard</span>
+          <span class="t-tasks">Tasks</span>
+          <span class="t-settings">Settings</span>
+          <span class="t-profile">Profile</span>
+        </div>
+      </div>
+
+      <!-- Rail + Panel inline -->
+      <div class="right-body">
+        <!-- Narrow rail -->
+        <div class="rail-block">
+          <!-- contents switch by mode -->
+          <!-- DASHBOARD rail -->
+          <div class="section sec--dash" style="display:flex;flex-direction:column;gap:10px;min-height:0;">
+            <div class="rail-scroll">
+            </div>
+          </div>
+
+          <!-- TASKS rail -->
+          <div class="section sec--tasks" style="display:none;">
+            <div class="rail-scroll">
+            </div>
+          </div>
+
+          <!-- SETTINGS rail -->
+          <div class="section sec--settings" style="display:none;"> 
+           <div class="rail-scroll">
+            </div>
+          </div>
+
+          <!-- PROFILE rail -->
+          <div class="section sec--profile" style="display:none;">
+            <div class="rail-scroll">
+              <button class="btn btn--sm" aria-label="My Profile"><span class="material-symbols-outlined">account_circle</span></button>
+              <button class="btn btn--sm" aria-label="Edit Profile"><span class="material-symbols-outlined">edit</span></button>
+              <button class="btn btn--sm" aria-label="Logout"><span class="material-symbols-outlined">logout</span></button>
+            </div>
+          </div>
+
+        </div><!-- /rail-blocks container -->
+
+        <!-- Inline slide panel (expands inside this same right column) -->
+        <section class="panel-inline" id="panelInline" aria-label="Slideout panel">
+          
+
+          <!-- Panel search (optional) -->
+          <div class="search" id="panelSearchContainer">
+                <span class="material-symbols-outlined">search</span>
+                <input type="search" id="panelSearch" placeholder="Search..." aria-label="Search">
+              </div>
+
+          <!-- Panel content (all in HTML) -->
+          <div class="panel-scroll">
+            <!-- Dashboard section -->
+            <div class="panel-section" id="panelDash">
+              <div class="group">
+                <div class="group__label">Dashboard Types</div>
+                <div class="list">
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">visibility</span>Overview</span></button>
+
+                  <details class="accordion" data-acc>
+                    <summary>
+                      <div class="row" role="button">
+                        <span class="left"><span class="material-symbols-outlined">calendar_view_day</span>Executive Summary</span>
+                        <span class="material-symbols-outlined caret">expand_more</span>
+                      </div>
+                    </summary>
+                    <div class="acc-body">
+                      <div class="submenu">
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">circle</span>Revenue Overview</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">circle</span>KPI</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">circle</span>Goals Progress</span></button>
+                      </div>
+                    </div>
+                  </details>
+
+                  <details class="accordion" data-acc>
+                    <summary>
+                      <div class="row" role="button">
+                        <span class="left"><span class="material-symbols-outlined">finance_mode</span>Financial Dashboard</span>
+                        <span class="material-symbols-outlined caret">expand_more</span>
+                      </div>
+                    </summary>
+                    <div class="acc-body">
+                      <div class="submenu">
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">circle</span>Budget vs Actual</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">circle</span>Cash Flow</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">circle</span>Expense Breakdown</span></button>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tasks section -->
+            <div class="panel-section" id="panelTasks" style="display:none;">
+              <div class="group">
+                <div class="group__label">Quick Actions</div>
+                <div class="list">
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">add</span>New task</span></button>
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">filter_alt</span>Filter tasks</span></button>
+                </div>
+              </div>
+              <div class="group">
+                <div class="group__label">My Tasks</div>
+                <div class="list">
+                  <details class="accordion" data-acc>
+                    <summary>
+                      <div class="row" role="button">
+                        <span class="left"><span class="material-symbols-outlined">alarm</span>Due today</span>
+                        <span class="material-symbols-outlined caret">expand_more</span>
+                      </div>
+                    </summary>
+                    <div class="acc-body">
+                      <div class="submenu">
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Review PR</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Fix bugs</span></button>
+                      </div>
+                    </div>
+                  </details>
+                  <details class="accordion" data-acc>
+                    <summary>
+                      <div class="row" role="button">
+                        <span class="left"><span class="material-symbols-outlined">timelapse</span>In Progress</span>
+                        <span class="material-symbols-outlined caret">expand_more</span>
+                      </div>
+                    </summary>
+                    <div class="acc-body">
+                      <div class="submenu">
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Task 1</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Task 2</span></button>
+                      </div>
+                    </div>
+                  </details>
+                  <details class="accordion" data-acc>
+                    <summary>
+                      <div class="row" role="button">
+                        <span class="left"><span class="material-symbols-outlined">data_check</span>Completed</span>
+                        <span class="material-symbols-outlined caret">expand_more</span>
+                      </div>
+                    </summary>
+                    <div class="acc-body">
+                      <div class="submenu">
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Task 3</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Task 4</span></button>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </div>
+
+              <div class="group">
+                <div class="group__label">Other</div>
+                <div class="list">
+                  <details class="accordion" data-acc>
+                    <summary>
+                      <div class="row" role="button">
+                        <span class="left"><span class="material-symbols-outlined">flag_2</span>Priority tasks</span>
+                        <span class="material-symbols-outlined caret">expand_more</span>
+                      </div>
+                    </summary>
+                    <div class="acc-body">
+                      <div class="submenu">
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Task 1</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Task 2</span></button>
+                      </div>
+                    </div>
+                  </details>
+                  <details class="accordion" data-acc>
+                    <summary>
+                      <div class="row" role="button">
+                        <span class="left"><span class="material-symbols-outlined">crown</span>Achieved</span>
+                        <span class="material-symbols-outlined caret">expand_more</span>
+                      </div>
+                    </summary>
+                    <div class="acc-body">
+                      <div class="submenu">
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Task 1</span></button>
+                        <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">task_alt</span>Task 2</span></button>
+                      </div>
+                    </div>
+                  </details>
+                 
+                </div>
+              </div>
+            </div>
+
+            <!-- Settings section -->
+            <div class="panel-section" id="panelSettings" style="display:none;">
+              <div class="group">
+                <div class="group__label">General Settings</div>
+                <div class="list">
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">person</span>Account</span></button>
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">notifications</span>Notifications</span></button>
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">security</span>Security</span></button>
+                </div>
+              </div>
+              <div class="group">
+                <div class="group__label">Appearance</div>
+                <div class="list">
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">light_mode</span>Theme</span></button>
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">translate</span>Language</span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile section -->
+            <div class="panel-section" id="panelProfile" style="display:none;">
+              <div class="group">
+                <div class="group__label">User Profile</div>
+                <div class="list">
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">account_circle</span>My Profile</span></button>
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">edit</span>Edit Profile</span></button>
+                  <button class="row" type="button"><span class="left"><span class="material-symbols-outlined">logout</span>Logout</span></button>
+                </div>
+              </div>
+            </div>
+          </div><!-- /panel-scroll -->
+        </section>
+      </div><!-- /right-body -->
+    </div><!-- /right -->
+  </div><!-- /dock -->
+</div><!-- /tray -->
+<script type="text/javascript" src="https://f1.leadsquaredcdn.com/jquery/js/jquery-1.11.1.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
